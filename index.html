@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURX Casino</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">AURX</div>
+        <div class="user-info">
+            <span id="balance-display">الرصيد: $0.00</span>
+            <button id="login-btn" onclick="loginUser()">تسجيل الدخول</button>
+            <button id="admin-btn" class="hidden" onclick="toggleAdminPanel()">لوحة الأدمن 👑</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>مرحباً بك في كازينو <span class="gold-text">AURX</span></h1>
+            <p>سجل الدخول الآن للحصول على الرصيد الترحيبي</p>
+        </section>
+
+        <!-- لوحة تحكم الأدمن -->
+        <section id="admin-panel" class="admin-section hidden">
+            <h2>لوحة تحكم الأدمن 👑</h2>
+            <p>مرحباً بك يا مدير الموقع.</p>
+            <div class="admin-controls">
+                <button onclick="addBonusToAdmin()">إضافة $500 لرصيدك</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -5,102 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AUREX CASINO</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- الشريط العلوي -->
-    <header class="gold-header">
-        <div class="brand">
-            <img src="logo.png" alt="AUREX Logo" class="brand-logo">
-            <span class="brand-name">AUREX</span>
+    <!-- الشريط العلوي المصغر -->
+    <div class="top-nav">
+        <a href="https://t.me" class="top-btn telegram-btn">📱 TELEGRAM</a>
+        <a href="#promotions" class="top-btn promo-btn">🎁 PROMOTION</a>
+        <a href="#chat" class="top-btn chat-btn">💬 LIVE CHAT</a>
+    </div>
+
+    <!-- الشريط الرئيسي والهيدر -->
+    <header class="main-header">
+        <div class="header-right">
+            <img src="logo.png" alt="AUREX" class="app-logo">
+            <span class="vip-badge">BRONZE</span>
         </div>
-        <div class="user-panel">
-            <div class="balance-card">
-                <span class="balance-title">الرصيد:</span>
-                <span id="balance-display" class="gold-num">0 SY</span>
+
+        <div class="header-left">
+            <div class="balance-box">
+                <span id="balance-display">28,992 SY</span>
             </div>
-            <button id="login-btn" class="gold-btn" onclick="loginUser()">تسجيل الدخول</button>
-            <button id="admin-btn" class="admin-badge hidden" onclick="toggleAdminPanel()">لوحة الإدارة 👑</button>
+            <button class="deposit-header-btn" onclick="openDepositModal()">المحفظة</button>
+            <button id="login-btn" class="user-profile-btn" onclick="loginUser()">👤</button>
+            <button id="admin-btn" class="admin-icon-btn hidden" onclick="toggleAdminPanel()">👑</button>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="container">
+    <!-- شريط الأقسام السريعة -->
+    <nav class="sub-nav">
+        <button class="sub-link active">الصفحة الرئيسية</button>
+        <button class="sub-link">المسابقات</button>
+        <button class="sub-link">جاك بوتس</button>
+        <button class="sub-link live-rtp">LIVE RTP</button>
+    </nav>
 
-        <!-- الأقسام الرئيسية -->
-        <nav class="sections-nav">
-            <button class="nav-card active" onclick="switchTab('casino')">
-                <span class="nav-icon">🎰</span>
-                <span>الكازينو</span>
-            </button>
-            <button class="nav-card" onclick="switchTab('wheel')">
-                <span class="nav-icon">🎡</span>
-                <span>عجلة الحظ</span>
-            </button>
-            <button class="nav-card" onclick="switchTab('scratch')">
-                <span class="nav-icon">🎟️</span>
-                <span>كود السكراتش</span>
-            </button>
-            <button class="nav-card disabled" onclick="switchTab('sports')">
-                <span class="nav-icon">⚽</span>
-                <span>الرياضة</span>
-                <span class="badge-soon">قريباً</span>
-            </button>
-        </nav>
+    <!-- البانر الترويجي الضخم (Jackpot) -->
+    <section class="hero-jackpot">
+        <div class="jackpot-content">
+            <span class="jackpot-tag">DIAMOND JACKPOT</span>
+            <h1 class="jackpot-title">AUREX MEGA WIN</h1>
+            <div class="jackpot-amount">SY 254,005,482</div>
+        </div>
+    </section>
 
-        <!-- قسم الكازينو -->
-        <section id="tab-casino" class="tab-content">
-            <h2 class="section-title">العاب الكازينو الملكية</h2>
-            <div class="games-grid">
-                <div class="game-card">
-                    <div class="game-badge">VIP</div>
-                    <h3>ماكينة الفواكه الذهبية</h3>
-                    <p>احصل على أرباح مضاعفة بالليرة السورية</p>
-                    <button class="play-btn" onclick="alert('جاري إعداد اللعبة...')">العَب الآن</button>
+    <!-- شريط تصفية الألعاب (Categories) -->
+    <div class="filter-bar">
+        <button class="filter-pill active">🎰 Lobby</button>
+        <button class="filter-pill">📱 كل الألعاب</button>
+        <button class="filter-pill highlight">🔥 جديد</button>
+        <button class="filter-pill" onclick="toggleScratchModal()">🎟️ سكراتش</button>
+    </div>
+
+    <!-- شبكة الألعاب -->
+    <main class="games-container">
+        <h3 class="section-heading">من أجلك</h3>
+        <div class="games-grid">
+            
+            <div class="game-card">
+                <div class="badge-tag exclusive">حصري</div>
+                <div class="multiplier-tag">x20,000</div>
+                <img src="https://picsum.photos/300/200?random=1" alt="Golden Tree" class="game-img">
+                <div class="game-info">
+                    <h4>GOLDEN TREE</h4>
+                    <button class="play-trigger-btn" onclick="playGame('Golden Tree')">لعب</button>
                 </div>
             </div>
-        </section>
 
-        <!-- قسم عجلة الحظ -->
-        <section id="tab-wheel" class="tab-content hidden">
-            <h2 class="section-title">عجلة الحظ الذهبية</h2>
-            <div class="wheel-container">
-                <div class="free-spins-info">الضربات المجانية المتاحة: <span id="spins-count" class="gold-num">0</span></div>
-                <div class="wheel-placeholder">🎡</div>
-                <button class="gold-btn large" onclick="spinWheel()">تدوير العجلة</button>
-            </div>
-        </section>
-
-        <!-- قسم كود السكراتش / المكافآت -->
-        <section id="tab-scratch" class="tab-content hidden">
-            <h2 class="section-title">شحن كود السكراتش / الهدية</h2>
-            <div class="scratch-box">
-                <p>أدخل الكود المكون من حروف وأرقام للحصول على ضربات مجانية أو رصيد SY:</p>
-                <input type="text" id="scratch-input" placeholder="أدخل الكود هنا (مثال: AUREX-100)" />
-                <button class="gold-btn" onclick="redeemScratchCode()">تفعيل الكود</button>
-            </div>
-        </section>
-
-        <!-- لوحة الإدارة (تظهر لـ abode001006 فقط) -->
-        <section id="admin-panel" class="admin-modal hidden">
-            <div class="admin-content">
-                <h2>لوحة تحكم المدير الملكية 👑</h2>
-                <div class="admin-group">
-                    <h3>توليد كود سكراتش جديد</h3>
-                    <input type="text" id="new-code-name" placeholder="رمز الكود (مثال: SYRIA2026)">
-                    <input type="number" id="new-code-spins" placeholder="عدد الضربات المجانية">
-                    <button class="gold-btn" onclick="generateScratchCode()">إنشاء الكود</button>
+            <div class="game-card">
+                <div class="badge-tag new">جديد</div>
+                <img src="https://picsum.photos/300/200?random=2" alt="Mystic Sands" class="game-img">
+                <div class="game-info">
+                    <h4>MYSTIC SANDS</h4>
+                    <button class="play-trigger-btn" onclick="playGame('Mystic Sands')">لعب</button>
                 </div>
-                <div class="codes-list">
-                    <h4>الأكواد الفعالة:</h4>
-                    <ul id="active-codes-list"></ul>
-                </div>
-                <button class="close-admin-btn" onclick="toggleAdminPanel()">إغلاق اللوحة</button>
             </div>
-        </section>
 
+            <div class="game-card">
+                <div class="badge-tag">VIP</div>
+                <img src="https://picsum.photos/300/200?random=3" alt="Fruit Slot" class="game-img">
+                <div class="game-info">
+                    <h4>فواكه AUREX</h4>
+                    <button class="play-trigger-btn" onclick="playGame('Fruit Slot')">لعب</button>
+                </div>
+            </div>
+
+        </div>
     </main>
+
+    <!-- القائمة السفليّة (Mobile Bottom Navigation) -->
+    <nav class="bottom-nav">
+        <a href="#" class="bottom-item active">
+            <span class="icon">🏠</span>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#" class="bottom-item">
+            <span class="icon">🎰</span>
+            <span>الكازينو</span>
+        </a>
+        <a href="#" class="bottom-item">
+            <span class="icon">🎲</span>
+            <span>مباشر</span>
+        </a>
+        <a href="#" class="bottom-item">
+            <span class="icon">⚽</span>
+            <span>الرياضة</span>
+        </a>
+    </nav>
+
+    <!-- نافذة لوحة الإدارة المتطورة (abode001006) -->
+    <div id="admin-panel" class="modal-overlay hidden">
+        <div class="admin-box">
+            <h2>لوحة التحكم المتقدمة (AUREX ADMIN) 👑</h2>
+            
+            <!-- 1. التحكم في خوارزميات الربح (RTP) -->
+            <div class="admin-section">
+                <h3>⚙️ خوارزمية الربح العامة (RTP Control)</h3>
+                <select id="rtp-mode-select" class="admin-select" onchange="changeRTPMode()">
+                    <option value="loss">وضع الخسارة (Loss Mode - 10% RTP)</option>
+                    <option value="normal" selected>ضربات عادية (Normal - 45% RTP)</option>
+                    <option value="medium">ضربات متوسطة (Medium - 65% RTP)</option>
+                    <option value="high">ضربات عالية (High - 85% RTP)</option>
+                    <option value="mega">ضربات ضخمة (Mega Jackpot - 98% RTP)</option>
+                </select>
+            </div>
+
+            <!-- 2. إنشاء بطاقة سكراتش للعبة محددة -->
+            <div class="admin-section">
+                <h3>🎟️ إنشاء بطاقة سكراتش جديدة</h3>
+                <input type="text" id="scratch-code-input" placeholder="رمز البطاقة (مثال: SCRATCH50)">
+                <input type="number" id="scratch-value-input" placeholder="القيمة / عدد الضربات">
+                <select id="scratch-game-target" class="admin-select">
+                    <option value="all">كل الألعاب</option>
+                    <option value="Golden Tree">Golden Tree</option>
+                    <option value="Mystic Sands">Mystic Sands</option>
+                    <option value="Fruit Slot">فواكه AUREX</option>
+                </select>
+                <button class="admin-action-btn" onclick="adminCreateScratch()">إنشاء البطاقة</button>
+            </div>
+
+            <!-- 3. نظام الكاشيرة لبيع الرصيد للبوتات/الموزعين -->
+            <div class="admin-section">
+                <h3>🏦 نظام الكاشيرة (Cashier System)</h3>
+                <input type="text" id="cashier-bot-id" placeholder="معرف البوت/الموزع (Bot ID)">
+                <input type="number" id="cashier-amount" placeholder="المبلغ بالليرة السورية SY">
+                <button class="admin-action-btn gold" onclick="cashierGenerateTransfer()">توليد كود شحن للبوت</button>
+                <div id="cashier-output" class="cashier-log"></div>
+            </div>
+
+            <button class="close-modal-btn" onclick="toggleAdminPanel()">إغلاق</button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

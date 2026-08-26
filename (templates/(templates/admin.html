@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة كازينو الفخامة - Admin</title>
+    <style>
+        :root {
+            --bg-dark: #080102;
+            --panel-red: #1a0406;
+            --border-red: #520c12;
+            --accent-gold: #ffcf40;
+            --danger-red: #e63946;
+            --success-green: #2a9d8f;
+            --text-light: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .admin-header {
+            border-bottom: 2px solid var(--border-red);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-title {
+            color: var(--accent-gold);
+            margin: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--panel-red);
+            border: 1px solid var(--border-red);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            color: var(--accent-gold);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-red);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid var(--border-red);
+            color: #fff;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ffcf40 0%, #b38700 100%);
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .btn-danger {
+            background: var(--danger-red);
+            color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-red);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: rgba(139, 0, 0, 0.3);
+            color: var(--accent-gold);
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .badge-active { background: var(--success-green); color: #fff; }
+        .badge-frozen { background: var(--danger-red); color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <h2 class="admin-title">🛡️ لوحة التحكم والإدارة الفائقة</h2>
+        <div>الحساب الحالي: <strong>admin</strong></div>
+    </div>
+
+    <div class="grid-container">
+        <!-- 1. Cashier & Bot Balance Management -->
+        <div class="card">
+            <h3>💰 شحن رصيد البوت الكاشيرة والعملاء</h3>
+            <div class="form-group">
+                <label>معرف الحساب / Telegram ID:</label>
+                <input type="text" id="target-id" placeholder="مثال: 987654321">
+            </div>
+            <div class="form-group">
+                <label>المبلغ (ليرة سورية جديدة):</label>
+                <input type="number" id="charge-amount" placeholder="1000">
+            </div>
+            <button onclick="sendBalance()">إرسال الرصيد فوراً</button>
+        </div>
+
+        <!-- 2. Win Rate System Control -->
+        <div class="card">
+            <h3>⚙️ التحكم بنظام نسبة أرباح الألعاب (RTP)</h3>
+            <div class="form-group">
+                <label>نسبة الفوز الحالية للألعاب:</label>
+                <select id="win-rate">
+                    <option value="10">10% - نظام مشدد جداً</option>
+                    <option value="30" selected>30% - نظام متوازن (موصى به)</option>
+                    <option value="50">50% - نظام متساهل</option>
+                    <option value="70">70% - نظام ترويجي</option>
+                </select>
+            </div>
+            <button onclick="updateWinRate()">حفظ نسبة الربح</button>
+        </div>
+
+        <!-- 3. Scratch Card Generator -->
+        <div class="card">
+            <h3>🎫 إنشاء بطاقة سكراتش مجانية</h3>
+            <div class="form-group">
+                <label>اللعبة المخصصة:</label>
+                <select id="scratch-game">
+                    <option value="slots">لعبة السلوتس الكلاسيكية</option>
+                    <option value="wheel">عجلة الحظ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>عدد الضربات المجانية:</label>
+                <input type="number" id="free-spins" value="10">
+            </div>
+            <button onclick="generateScratch()">توليد رمز البطاقة</button>
+            <div id="scratch-result" style="margin-top:10px; color:var(--accent-gold); font-weight:bold; text-align:center;"></div>
+        </div>
+
+        <!-- 4. Customer Details & Freeze -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <h3>👥 إدارة تفاصيل العملاء وتجميد الأرصدة</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المعرف (ID)</th>
+                        <th>اسم المستخدم</th>
+                        <th>الرصيد الحالي</th>
+                        <th>المصروف اليومي</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table">
+                    <tr>
+                        <td>123456789</td>
+                        <td>أحمد علي</td>
+                        <td>5,000 ليرة</td>
+                        <td>1,200 ليرة</td>
+                        <td><span class="status-badge badge-active">نشط</span></td>
+                        <td>
+                            <button class="btn-danger" style="padding:5px 10px; width:auto;" onclick="toggleFreeze('123456789')">تجميد الرصيد</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function sendBalance() {
+            const id = document.getElementById('target-id').value;
+            const amount = document.getElementById('charge-amount').value;
+            if(!id || !amount) return alert("يرجى ملء جميع الحقول");
+            alert(`تم تحويل ${amount} ليرة جديدة إلى الحساب ${id} بنجاح.`);
+        }
+
+        function updateWinRate() {
+            const rate = document.getElementById('win-rate').value;
+            alert(`تم تحديث نظام ربح الألعاب إلى ${rate}%`);
+        }
+
+        function generateScratch() {
+            const game = document.getElementById('scratch-game').value;
+            const spins = document.getElementById('free-spins').value;
+            const code = 'SCRATCH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            document.getElementById('scratch-result').innerText = `رمز البطاقة: ${code} (${spins} ضربات)`;
+        }
+
+        function toggleFreeze(userId) {
+            alert(`تم تغيير حالة تجميد الرصيد للمستخدم: ${userId}`);
+        }
+    </script>
+</body>
+</html>
